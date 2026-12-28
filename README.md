@@ -1,27 +1,41 @@
-# Sentinel-Trace — Security Log Intelligence
+# Sentinel-Trace: Security Log Intelligence
 
-**Sentinel-Trace** is a log file analyser designed to parse, inspect, and extract actionable security intelligence from system and application logs. It helps identify anomalies, suspicious patterns, and potential security incidents quickly.
+Analyses authentication logs, detects possible brute-force attacks and saves the results.
 
-## 📌 Overview
-Managing and reviewing raw security logs manually is time-consuming and error-prone. Sentinel-Trace streamlines this process by automating log parsing and highlighting key events, errors, and threats so you can focus on investigation and response.
+- **Front end:** React, TypeScript, Vite
+- **Back end:** Java 17+ (built-in HTTP server), JDBC
+- **Database:** MySQL
 
-## ✨ Key Features
-- **Automated Log Parsing:** Reads and structures raw log files for easier analysis.
-- **Threat & Anomaly Detection:** Flags suspicious activity, repeated failed logins, or unusual access patterns.
-- **Error & Event Summarization:** Groups and summarizes critical warnings, errors, and security events.
-- **Easy Setup:** Packaged in a ready-to-use archive for quick local testing and deployment.
+## Run locally
 
-## 📂 Repository Contents
-- `log-file-analyser-github-ready.zip` — Complete source code and project files for the log analyser.
+You need Node.js, Java 17+, Maven and MySQL.
 
-## 🚀 Getting Started
+1. Create the database (from the project folder, in Command Prompt or a Unix shell):
+   `mysql -u root -p < database/schema.sql`
+2. Set your database password, then start the back end:
+   - Windows Command Prompt: `set DB_PASSWORD=your_password`
+   - PowerShell: `$env:DB_PASSWORD="your_password"`
+   - macOS/Linux: `export DB_PASSWORD=your_password`
 
-### 1. Download & Extract
-1. Click on `log-file-analyser-github-ready.zip` in this repository and click **Download**.
-2. Extract the `.zip` file to a folder on your computer.
+   Then: `cd backend` and `mvn compile exec:java`
+3. In a second terminal, from the project folder: `npm install` then `npm run dev`
+4. Open the address shown in the terminal.
 
-### 2. Run the Project
-Open your terminal inside the extracted folder and run the project using your environment's command (for example, `python main.py` or `npm start`).
+## API
 
-## 🤝 Contributing
-Suggestions, bug reports, and pull requests are welcome! Feel free to open an issue in the **Issues** tab if you encounter any problems.
+| Method | Path | Purpose |
+|---|---|---|
+| POST | /api/analyses | Analyse and save a log |
+| GET | /api/analyses | Latest 10 saved analyses |
+| GET | /api/analyses/{id} | One analysis |
+| PATCH | /api/events/{id} | Mark an event OPEN or RESOLVED |
+| DELETE | /api/analyses/{id} | Delete an analysis |
+| GET | /api/top-ips | Top attacking IPs (stored procedure) |
+
+## Log format
+
+`YYYY-MM-DD HH:MM:SS,IP_ADDRESS,USERNAME,STATUS` where status is SUCCESS or FAILED.
+
+## Note
+
+There is no login system, so run this on your own computer only.
